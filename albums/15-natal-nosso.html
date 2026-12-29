@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDITORIAL "UM NATAL QUE É NOSSO" — Stephane Faria</title>
+<style>
+@font-face{
+  font-family:'TeX Gyre Heros';
+  src:url('../fonts/texgyreheros-regular.otf') format('opentype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#fff;color:#990011;font-family:'TeX Gyre Heros','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+.nav{padding:10px 28px;font-size:13px;letter-spacing:0.02em;text-transform:uppercase;display:flex;gap:0;align-items:center;border-bottom:1px solid #e8e8e8;position:sticky;top:0;background:#fff;z-index:100;}
+.nav a{font-weight:400;font-size:13px;text-transform:uppercase;}
+.nav-sep{margin:0 6px;font-weight:400;}
+.album-header{padding:48px 28px 28px;border-bottom:1px solid #000;display:flex;align-items:flex-end;justify-content:space-between;}
+.album-num{font-size:11px;font-weight:400;letter-spacing:0.18em;color:#990011;}
+.album-title{font-size:clamp(32px,5vw,72px);font-weight:400;letter-spacing:-0.02em;line-height:1;text-transform:uppercase;}
+.album-sub{font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:#990011;margin-top:6px;}
+.album-count{font-size:11px;font-weight:400;letter-spacing:0.12em;color:#990011;text-align:right;}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 32px;}
+.photo-item{position:relative;overflow:hidden;background:#e4e2de;aspect-ratio:9/16;cursor:default;}
+.photo-item.largo{grid-column:1 / -1;aspect-ratio:16/9;}
+.photo-item.largo.foto{aspect-ratio:3/2;}
+.photo-item.filme{grid-column:1 / -1;aspect-ratio:3/2;}
+.photo-item.card{aspect-ratio:1.894;}
+.secao{grid-column:1 / -1;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #000;padding:46px 0 7px;}
+.secao:first-child{padding-top:10px;}
+.secao h2{font-size:clamp(17px,2.3vw,32px);font-weight:400;letter-spacing:0.05em;text-transform:uppercase;line-height:1;}
+.secao span{font-size:10px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:#990011;}
+.video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;transition:opacity .3s ease;backdrop-filter:blur(4px);}
+.video-play::after{content:'';border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px;}
+.photo-item.card .video-play{width:46px;height:46px;}
+.photo-item.card .video-play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px;margin-left:4px;}
+.photo-item:hover .video-play{opacity:0;}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease;}
+.photo-item:hover img{transform:scale(1.05);}
+.photo-item video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease;}
+.photo-item:hover video{transform:scale(1.05);}
+@media(max-width:768px){
+  .photo-grid{grid-template-columns:repeat(3,1fr);gap:2px;padding:0;}
+  .photo-item{aspect-ratio:1/1;}
+  .secao{padding:30px 18px 6px;}
+}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:999;display:none;align-items:center;justify-content:center;}
+.lb.active{display:flex;}
+.lb-close{position:fixed;top:20px;right:24px;font-size:28px;color:#fff;cursor:default;font-weight:300;line-height:1;z-index:1001;}
+.lb-prev,.lb-next{position:fixed;top:50%;transform:translateY(-50%);font-size:24px;color:#fff;cursor:default;background:none;border:none;padding:20px;font-weight:300;z-index:1001;}
+.lb-prev{left:8px;}.lb-next{right:8px;}
+.footer{margin-top:80px;padding:18px 28px;border-top:1px solid #e0e0e0;display:flex;justify-content:space-between;align-items:center;}
+.footer p{font-size:9px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:#990011;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../portfolio.html">← STEPHANE FARIA EXECUTIVE PRODUCER</a>
+  <span class="nav-sep">/</span>
+  <span>EDITORIAL "UM NATAL QUE É NOSSO"</span>
+</nav>
+
+<div class="album-header">
+  <div>
+    <div class="album-num">(15)</div>
+    <div class="album-title">EDITORIAL "UM NATAL QUE É NOSSO"</div>
+  </div>
+  <div class="album-count" id="photo-count"></div>
+</div>
+
+<div class="photo-grid" id="photo-grid"></div>
+
+<div class="lb" id="lb">
+  <span class="lb-close" onclick="closeLb()">✕</span>
+  <button class="lb-prev" onclick="lbNav(-1)">&#8592;</button>
+  <div id="lb-media"></div>
+  <button class="lb-next" onclick="lbNav(1)">&#8594;</button>
+</div>
+
+<footer class="footer">
+  <p>Stephane Faria Executive Producer © 2025</p>
+  <p>SP</p>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// {sec:'TITULO'} = divisoria de secao
+// {v:'...', poster:'...'} = video
+// {p:'arquivo.jpg', largo:true} = foto na horizontal, 3 colunas
+// ─────────────────────────────────────────────
+const photos = [
+  {v:'../video/natal-filme.mp4', poster:'preview/natal-filme.jpg', filme:true},
+
+  {sec:'ATO I'},
+  'ato1-01.jpg','ato1-03.jpg','ato1-04.jpg',
+  {p:'ato1-02.jpg', largo:true},
+  'ato1-05.jpg','ato1-06.jpg','ato1-08.jpg',
+  {p:'ato1-07.jpg', largo:true},
+  'ato1-09.jpg','ato1-10.jpg','ato1-11.jpg',
+  {p:'ato1-12.jpg', largo:true},
+  'ato1-13.jpg','ato1-15.jpg','ato1-17.jpg',
+  {p:'ato1-14.jpg', largo:true},
+  'ato1-18.jpg','ato1-19.jpg','ato1-20.jpg',
+  {p:'ato1-16.jpg', largo:true},
+
+  {sec:'ATO II'},
+  'ato2-02.jpg','ato2-04.jpg','ato2-05.jpg',
+  {p:'ato2-01.jpg', largo:true},
+  'ato2-06.jpg','ato2-07.jpg','ato2-08.jpg',
+  'ato2-09.jpg','ato2-10.jpg','ato2-11.jpg',
+  {p:'ato2-03.jpg', largo:true},
+  'ato2-12.jpg','ato2-13.jpg','ato2-14.jpg',
+  {p:'ato2-21.jpg', largo:true},
+  'ato2-15.jpg','ato2-16.jpg','ato2-17.jpg',
+  'ato2-18.jpg','ato2-19.jpg','ato2-20.jpg',
+  {p:'ato2-23.jpg', largo:true},
+  'ato2-22.jpg','ato2-24.jpg','ato2-25.jpg',
+  {p:'ato2-29.jpg', largo:true},
+  'ato2-26.jpg','ato2-27.jpg','ato2-28.jpg',
+
+  {sec:'POSTCARDS'},
+  {v:'../video/natal-card-1.mp4', poster:'preview/natal-card-1.jpg', card:true},
+  {v:'../video/natal-card-2.mp4', poster:'preview/natal-card-2.jpg', card:true},
+  {v:'../video/natal-card-3.mp4', poster:'preview/natal-card-3.jpg', card:true},
+  {v:'../video/natal-card-4.mp4', poster:'preview/natal-card-4.jpg', card:true},
+  {v:'../video/natal-card-5.mp4', poster:'preview/natal-card-5.jpg', card:true},
+  {v:'../video/natal-card-6.mp4', poster:'preview/natal-card-6.jpg', card:true},
+];
+// ─────────────────────────────────────────────
+
+const BASE = '../images/albums/natal-nosso/';
+const grid = document.getElementById('photo-grid');
+const countEl = document.getElementById('photo-count');
+
+function ehSecao(it){ return typeof it === 'object' && it.sec; }
+function ehVideo(it){ return typeof it === 'object' && it.v; }
+function arquivoDe(it){ return typeof it === 'object' ? it.p : it; }
+function classesDe(it){
+  if (typeof it !== 'object') return '';
+  let c = '';
+  if (it.filme) c += ' filme';
+  if (it.card) c += ' card';
+  if (it.largo) c += ' largo' + (it.v ? '' : ' foto');
+  return c;
+}
+
+// midia = so o que abre no lightbox (sem as divisorias)
+const midia = photos.filter(it => !ehSecao(it));
+const nFotos = midia.filter(it => !ehVideo(it)).length;
+const nVideos = midia.length - nFotos;
+countEl.textContent = nFotos + ' fotos · ' + nVideos + ' vídeos';
+
+photos.forEach(it => {
+  if (ehSecao(it)) {
+    const h = document.createElement('div');
+    h.className = 'secao';
+    h.innerHTML = `<h2>${it.sec}</h2>`;
+    grid.appendChild(h);
+    return;
+  }
+  const idx = midia.indexOf(it);
+  const item = document.createElement('div');
+  item.className = 'photo-item' + classesDe(it);
+  if (ehVideo(it)) {
+    // preload="none": nada e baixado ate a pessoa passar o mouse
+    item.innerHTML = `<video src="${it.v}" poster="${BASE}${it.poster}" muted loop playsinline webkit-playsinline preload="none"></video><div class="video-play"></div>`;
+  } else {
+    item.innerHTML = `<img src="${BASE}${arquivoDe(it)}" alt="" loading="lazy">`;
+  }
+  item.onclick = () => openLb(idx);
+  grid.appendChild(item);
+});
+
+// toca ao passar o mouse, para e volta ao inicio ao sair
+grid.addEventListener('mouseover', e => {
+  const item = e.target.closest('.photo-item');
+  if (!item) return;
+  const v = item.querySelector('video');
+  if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(()=>{}); }
+});
+grid.addEventListener('mouseout', e => {
+  const item = e.target.closest('.photo-item');
+  if (!item) return;
+  const v = item.querySelector('video');
+  if (v && !v.paused) { v.pause(); v.currentTime = 0; }
+});
+
+let current = 0;
+function openLb(i) {
+  current = i;
+  showLbItem(i);
+  document.getElementById('lb').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function showLbItem(i) {
+  const lb = document.getElementById('lb-media');
+  const it = midia[i];
+  if (ehVideo(it)) {
+    lb.innerHTML = `<video src="${it.v}" controls autoplay loop playsinline style="max-width:92vw;max-height:92vh;display:block;"></video>`;
+  } else {
+    lb.innerHTML = `<img src="${BASE}${arquivoDe(it)}" alt="" style="max-width:92vw;max-height:92vh;object-fit:contain;display:block;">`;
+  }
+}
+function closeLb() {
+  document.getElementById('lb').classList.remove('active');
+  document.getElementById('lb-media').innerHTML = '';
+  document.body.style.overflow = '';
+}
+function lbNav(dir) {
+  current = (current + dir + midia.length) % midia.length;
+  showLbItem(current);
+}
+document.getElementById('lb').addEventListener('click', function(e) {
+  if (e.target === this) closeLb();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lb').classList.contains('active')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+</script>
+</body>
+</html>
